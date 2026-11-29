@@ -8,7 +8,7 @@ pipeline {
     }
 
     environment {
-        AWS_REGION = 'ap-south-1'
+        AWS_REGION = 'us-east-1'
 
         ECR_REPO = 'python-ui-app'
         ECS_CLUSTER = 'python-ui-cluster'
