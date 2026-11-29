@@ -35,13 +35,25 @@ pipeline {
 
         stage('Check Tools') {
             steps {
+                // Check that the required tools are installed.
                 sh '''
                     set -e
                     docker --version
                     aws --version
                     jq --version
-                    aws sts get-caller-identity
                 '''
+
+                // Inject the Jenkins-stored AWS credentials for this command.
+                withCredentials([[
+                    $class: 'AmazonWebServicesCredentialsBinding',
+                    credentialsId: 'aws-credentials'
+                ]]) {
+                    sh '''
+                        set -e
+                        echo "Checking AWS authentication..."
+                        aws sts get-caller-identity
+                    '''
+                }
             }
         }
 
